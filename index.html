@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kiné à distance – Suivi personnalisé</title>
+  <meta name="description" content="Kiné à distance : bilan vidéo, programmes d’exercices, suivi hebdomadaire. Simple, efficace, sécurisé." />
+  <style>
+    :root{
+      --bg:#0b1220; --card:#0f1a33; --text:#eef2ff; --muted:#b8c0ff;
+      --accent:#5eead4; --accent2:#a78bfa; --line:rgba(255,255,255,.10);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:radial-gradient(1200px 600px at 20% 0%, rgba(167,139,250,.25), transparent 60%),
+                 radial-gradient(900px 600px at 90% 10%, rgba(94,234,212,.18), transparent 55%),
+                 var(--bg);
+      color:var(--text);
+    }
+    a{color:inherit}
+    .wrap{max-width:1060px; margin:0 auto; padding:28px 18px 64px}
+    .top{
+      display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0 22px;
+    }
+    .brand{display:flex; gap:10px; align-items:center}
+    .logo{
+      width:38px; height:38px; border-radius:12px;
+      background:linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow:0 12px 30px rgba(0,0,0,.35);
+    }
+    .brand strong{letter-spacing:.2px}
+    nav{display:flex; gap:14px; flex-wrap:wrap; font-size:14px; color:var(--muted)}
+    nav a{padding:8px 10px; border-radius:10px; text-decoration:none}
+    nav a:hover{background:rgba(255,255,255,.06); color:var(--text)}
+    .hero{
+      display:grid; grid-template-columns: 1.15fr .85fr; gap:18px; align-items:stretch;
+      margin-top:6px;
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid var(--line); border-radius:18px; padding:22px;
+      box-shadow:0 18px 50px rgba(0,0,0,.35);
+    }
+    h1{margin:0 0 10px; font-size:36px; line-height:1.08}
+    .sub{color:var(--muted); margin:0 0 16px; font-size:16px; line-height:1.55}
+    .pillrow{display:flex; gap:10px; flex-wrap:wrap; margin:16px 0 0}
+    .pill{
+      border:1px solid var(--line); border-radius:999px; padding:8px 12px; font-size:13px;
+      color:var(--muted); background:rgba(255,255,255,.04);
+    }
+    .ctaRow{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px}
+    .btn{
+      display:inline-block; border-radius:14px; padding:12px 14px; text-decoration:none; font-weight:600;
+      border:1px solid var(--line);
+    }
+    .btnPrimary{
+      background:linear-gradient(135deg, rgba(94,234,212,.9), rgba(167,139,250,.75));
+      color:#05101a; border:none;
+    }
+    .btnPrimary:hover{filter:brightness(1.05)}
+    .btnGhost{background:rgba(255,255,255,.05); color:var(--text)}
+    .btnGhost:hover{background:rgba(255,255,255,.08)}
+    .kpi{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px}
+    .kpi div{padding:12px; border-radius:14px; border:1px solid var(--line); background:rgba(255,255,255,.03)}
+    .kpi b{display:block; font-size:15px}
+    .kpi span{color:var(--muted); font-size:13px}
+    section{margin-top:18px}
+    h2{margin:0 0 10px; font-size:22px}
+    .grid3{display:grid; grid-template-columns:repeat(3, 1fr); gap:12px}
+    .item h3{margin:0 0 6px; font-size:16px}
+    .item p{margin:0; color:var(--muted); line-height:1.55; font-size:14px}
+    .how{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+    .step{padding:14px; border-radius:16px; border:1px solid var(--line); background:rgba(255,255,255,.03)}
+    .step b{display:inline-block; font-size:13px; color:#05101a; padding:6px 10px; border-radius:999px;
+      background:linear-gradient(135deg, rgba(94,234,212,.9), rgba(167,139,250,.75))}
+    .step p{margin:10px 0 0; color:var(--muted); font-size:14px; line-height:1.5}
+    .offers{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+    .offer{padding:16px; border-radius:18px; border:1px solid var(--line); background:rgba(255,255,255,.03)}
+    .price{font-size:22px; font-weight:800; margin:8px 0 10px}
+    .small{color:var(--muted); font-size:13px; line-height:1.55}
+    form{display:grid; gap:10px; margin-top:10px}
+    input, textarea{
+      width:100%; padding:12px 12px; border-radius:14px;
+      border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--text);
+      outline:none;
+    }
+    textarea{min-height:120px; resize:vertical}
+    .footer{
+      margin-top:22px; padding-top:16px; border-top:1px solid var(--line);
+      color:var(--muted); font-size:12px; line-height:1.6;
+      display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px;
+    }
+    .note{color:var(--muted); font-size:12px; margin-top:10px}
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr}
+      .grid3,.how,.offers{grid-template-columns:1fr}
+      h1{font-size:30px}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <strong>Kiné à distance</strong><br>
+          <span style="color:var(--muted); font-size:13px;">Suivi personnalisé – visio + programme</span>
+        </div>
+      </div>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#comment">Comment ça marche</a>
+        <a href="#tarifs">Tarifs</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <div class="card">
+        <h1>Kiné à distance, simple et efficace.</h1>
+        <p class="sub">
+          Bilan vidéo, exercices adaptés, progression semaine après semaine.
+          Idéal si tu manques de temps, si tu es loin d’un cabinet, ou pour un suivi post-op encadré.
+        </p>
+
+        <div class="ctaRow">
+          <a class="btn btnPrimary" href="#contact">Prendre un premier contact</a>
+          <a class="btn btnGhost" href="#tarifs">Voir les tarifs</a>
+        </div>
+
+        <div class="pillrow" aria-label="points forts">
+          <div class="pill">Visio (bilan / suivi)</div>
+          <div class="pill">Programme d’exercices guidé</div>
+          <div class="pill">Suivi WhatsApp / email (selon offre)</div>
+          <div class="pill">Objectifs mesurables</div>
+        </div>
+
+        <div class="kpi" aria-label="indicateurs">
+          <div><b>30–45 min</b><span>durée d’un bilan visio</span></div>
+          <div><b>10–20 min</b><span>routine type à domicile</span></div>
+          <div><b>Hebdo</b><span>ajustement du programme</span></div>
+          <div><b>Personnalisé</b><span>selon douleur, matériel, objectifs</span></div>
+        </div>
+
+        <p class="note">
+          ⚠️ La kinésithérapie à distance doit respecter le cadre réglementaire et l’indication clinique.
+          En cas d’urgence ou de drapeau rouge, orientation médicale immédiate.
+        </p>
+      </div>
+
+      <aside class="card">
+        <h2 id="services">Pour qui ?</h2>
+        <div class="grid3" style="grid-template-columns:1fr; gap:10px;">
+          <div class="item">
+            <h3>Douleurs mécaniques</h3>
+            <p>Rachis, épaule, hanche, genou : éducation + stratégie de charge + exercices progressifs.</p>
+          </div>
+          <div class="item">
+            <h3>Post-op / reprise sportive</h3>
+            <p>Planification, critères de progression, retour à l’activité en sécurité.</p>
+          </div>
+          <div class="item">
+            <h3>Patients à domicile</h3>
+            <p>Quand se déplacer est compliqué : routine simple, consignes claires, suivi.</p>
+          </div>
+        </div>
+
+        <section style="margin-top:16px;">
+          <h2>Ce que tu reçois</h2>
+          <div class="grid3" style="grid-template-columns:1fr; gap:10px;">
+            <div class="item">
+              <h3>Compte-rendu</h3>
+              <p>Objectifs, consignes, points de vigilance, critères d’évolution.</p>
+            </div>
+            <div class="item">
+              <h3>Programme</h3>
+              <p>PDF ou vidéo courte, dosage, variantes faciles/difficiles.</p>
+            </div>
+            <div class="item">
+              <h3>Suivi</h3>
+              <p>Adaptations en fonction de la douleur, fatigue, planning.</p>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <section class="card" id="comment" style="margin-top:18px;">
+      <h2>Comment ça marche</h2>
+      <div class="how">
+        <div class="step"><b>1</b><p>Tu expliques ta situation (questionnaire rapide + objectifs).</p></div>
+        <div class="step"><b>2</b><p>Bilan en visio : tests fonctionnels, mouvement, douleur, contexte.</p></div>
+        <div class="step"><b>3</b><p>Programme d’exercices : simple, dosé, adapté à ton matériel.</p></div>
+        <div class="step"><b>4</b><p>Suivi : ajustements, progression, retours, critères de reprise.</p></div>
+      </div>
+    </section>
+
+    <section class="card" id="tarifs" style="margin-top:18px;">
+      <h2>Tarifs (exemples)</h2>
+      <p class="small">À adapter selon ton modèle (bilan unique, pack, abonnement). Remplace les montants/conditions par les tiens.</p>
+
+      <div class="offers">
+        <div class="offer">
+          <h3>Bilan visio</h3>
+          <div class="price">€ XX</div>
+          <p class="small">1 visio (30–45 min) + mini-programme de départ + compte-rendu PDF.</p>
+        </div>
+        <div class="offer">
+          <h3>Pack 4 semaines</h3>
+          <div class="price">€ XX</div>
+          <p class="small">Bilan + 3 suivis + programme évolutif hebdo + support asynchrone (selon règles).</p>
+        </div>
+        <div class="offer">
+          <h3>Suivi mensuel</h3>
+          <div class="price">€ XX</div>
+          <p class="small">1 suivi / semaine (ou 2) + ajustements + objectifs et tests de progression.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="contact" style="margin-top:18px;">
+      <h2>Contact</h2>
+      <p class="small">Remplace l’email et le téléphone. Si tu veux un vrai formulaire (avec envoi), il faudra un hébergement ou un service type Formspree.</p>
+
+      <form action="mailto:tonemail@exemple.com" method="post" enctype="text/plain">
+        <input name="Nom" placeholder="Votre nom" required>
+        <input name="Email" type="email" placeholder="Votre email" required>
+        <input name="Motif" placeholder="Motif (douleur, post-op, reprise sport…)" />
+        <textarea name="Message" placeholder="Décrivez votre situation (douleur, durée, objectifs, matériel dispo)"></textarea>
+        <button class="btn btnPrimary" type="submit">Envoyer</button>
+      </form>
+
+      <p class="note">Ou écris directement : <a href="mailto:tonemail@exemple.com">tonemail@exemple.com</a> • Téléphone : 06 XX XX XX XX</p>
+    </section>
+
+    <footer class="footer">
+      <div>
+        <b style="color:var(--text)">Mentions légales</b><br>
+        Nom / Adresse pro / SIRET / RPPS / Hébergeur (à compléter).<br>
+        Politique de confidentialité (RGPD) : données utilisées uniquement pour répondre à la demande (à compléter).
+      </div>
+      <div>
+        <b style="color:var(--text)">Disclaimer</b><br>
+        Ce site ne remplace pas une consultation médicale. En cas de douleur aiguë, déficit neurologique, fièvre, traumatisme important : urgence / médecin.
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
